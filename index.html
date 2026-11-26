@@ -619,6 +619,126 @@
             background: rgba(255, 255, 255, 0.035);
         }
 
+        /* Workshop program schedule */
+        .program-card {
+            margin-bottom: 1.3rem;
+        }
+
+        .schedule-wrap {
+            overflow: hidden;
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(19, 36, 58, 0.96), rgba(10, 23, 39, 0.98));
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        }
+
+        .schedule-head,
+        .schedule-row {
+            display: grid;
+            grid-template-columns: minmax(230px, 30%) minmax(0, 1fr);
+            align-items: stretch;
+        }
+
+        .schedule-head {
+            color: var(--bg);
+            background: linear-gradient(100deg, var(--cyan), var(--green));
+            font-size: 0.76rem;
+            font-weight: 950;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .schedule-head > div {
+            display: flex;
+            align-items: center;
+            padding: 0.95rem 1.35rem;
+        }
+
+        .schedule-head > div:first-child {
+            border-right: 2px solid rgba(7, 17, 31, 0.20);
+        }
+
+        .schedule-row {
+            min-height: 76px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.18s ease;
+        }
+
+        .schedule-row:last-child { border-bottom: 0; }
+        .schedule-row:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+        .schedule-row:hover { background: rgba(34, 211, 238, 0.065); }
+
+        .schedule-time,
+        .schedule-session {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            padding: 1rem 1.35rem;
+        }
+
+        .schedule-time {
+            gap: 0.75rem;
+            color: var(--cyan);
+            font-weight: 900;
+            white-space: nowrap;
+            border-right: 2px solid rgba(34, 211, 238, 0.20);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .schedule-time::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            flex: 0 0 9px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.10), 0 0 18px rgba(34, 211, 238, 0.55);
+        }
+
+        .schedule-session {
+            justify-content: space-between;
+            gap: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .schedule-session > span:first-child {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .session-label {
+            flex: 0 0 auto;
+            padding: 0.35rem 0.65rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted-2);
+            background: rgba(255, 255, 255, 0.035);
+            font-size: 0.70rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .schedule-row.keynote { background: linear-gradient(90deg, rgba(79, 156, 249, 0.12), rgba(34, 211, 238, 0.06)); }
+        .schedule-row.keynote .session-label { color: var(--cyan); border-color: rgba(34, 211, 238, 0.28); }
+        .schedule-row.break { background: linear-gradient(90deg, rgba(0, 229, 168, 0.11), rgba(0, 229, 168, 0.035)); }
+        .schedule-row.break .schedule-time,
+        .schedule-row.break .schedule-session { color: var(--green); }
+        .schedule-row.break .schedule-time::before {
+            background: var(--green);
+            box-shadow: 0 0 0 5px rgba(0, 229, 168, 0.10), 0 0 18px rgba(0, 229, 168, 0.50);
+        }
+        .schedule-row.panel { background: linear-gradient(90deg, rgba(79, 156, 249, 0.14), rgba(0, 229, 168, 0.07)); }
+
+        .program-note {
+            margin: 1rem 0 0;
+            color: var(--muted-2);
+            font-size: 0.90rem;
+            text-align: center;
+        }
+
         @media (max-width: 1120px) {
             .hero-grid,
             .about-grid,
@@ -647,6 +767,10 @@
             .previous-card,
             .program-card,
             .footer-grid { grid-template-columns: 1fr; display: grid; }
+            .schedule-head,
+            .schedule-row { grid-template-columns: 210px minmax(0, 1fr); }
+            .schedule-time,
+            .schedule-session { padding: 0.9rem 1rem; }
         }
 
         @media (max-width: 560px) {
@@ -657,6 +781,22 @@
             .tpc-grid { grid-template-columns: 1fr; }
             .mini-date { grid-template-columns: 64px 1fr; }
             .section { padding: 68px 0; }
+            .schedule-head { display: none; }
+            .schedule-row {
+                grid-template-columns: 1fr;
+                min-height: 0;
+                padding: 0.25rem 0;
+            }
+            .schedule-time {
+                border-right: 0;
+                border-bottom: 1px solid rgba(34, 211, 238, 0.16);
+                white-space: normal;
+                padding-bottom: 0.7rem;
+            }
+            .schedule-session {
+                padding-top: 0.7rem;
+                align-items: flex-start;
+            }
         }
     </style>
    
@@ -912,10 +1052,28 @@
                 <div class="section-card program-card">
                     <div>
                         <div class="kicker">Program</div>
-                        <h2>Workshop Program</h2>
+                        <h2>Workshop Program (Tentative)</h2>
                     </div>
-                    <div class="tbd-pill">TBD</div>
                 </div>
+                  <div class="schedule-wrap" role="table" aria-label="Tentative workshop program">
+                      <div class="schedule-head" role="row"><div role="columnheader">Time</div><div role="columnheader">Program</div></div>
+                      <div class="schedule-list" role="rowgroup">
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">02:00 PM – 02:10 PM</div><div class="schedule-session" role="cell"><span>Welcome and Opening Remarks</span><span class="session-label">Opening</span></div></div>
+                          <div class="schedule-row keynote" role="row"><div class="schedule-time" role="cell">02:10 PM – 02:55 PM</div><div class="schedule-session" role="cell"><span>Keynote Session</span><span class="session-label">Keynote</span></div></div>
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">02:55 PM – 03:15 PM</div><div class="schedule-session" role="cell"><span>Technical Paper 1</span><span class="session-label">Paper</span></div></div>
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">03:15 PM – 03:35 PM</div><div class="schedule-session" role="cell"><span>Technical Paper 2</span><span class="session-label">Paper</span></div></div>
+                          <div class="schedule-row break" role="row"><div class="schedule-time" role="cell">03:35 PM – 04:00 PM</div><div class="schedule-session" role="cell"><span>Refreshment Break</span><span class="session-label">Break</span></div></div>
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">04:00 PM – 04:20 PM</div><div class="schedule-session" role="cell"><span>Technical Paper 3</span><span class="session-label">Paper</span></div></div>
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">04:20 PM – 04:40 PM</div><div class="schedule-session" role="cell"><span>Technical Paper 4</span><span class="session-label">Paper</span></div></div>
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">04:40 PM – 05:00 PM</div><div class="schedule-session" role="cell"><span>Technical Paper 5</span><span class="session-label">Paper</span></div></div>
+                          <div class="schedule-row" role="row"><div class="schedule-time" role="cell">05:00 PM – 05:20 PM</div><div class="schedule-session" role="cell"><span>Technical Paper 6</span><span class="session-label">Paper</span></div></div>
+                          <div class="schedule-row panel" role="row"><div class="schedule-time" role="cell">05:20 PM – 06:00 PM</div><div class="schedule-session" role="cell"><span>Panel Discussion</span><span class="session-label">Panel</span></div></div>
+                      </div>
+                  </div>
+                  <p class="program-note">
+                    The detailed workshop schedule will be updated following paper acceptance 
+                    and speaker confirmation.
+                </p>
             </div>
         </section>
 
