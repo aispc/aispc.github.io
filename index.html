@@ -560,79 +560,34 @@
             background: linear-gradient(135deg, var(--cyan), var(--green));
         }
 
-        .keynote-abstract {
-            max-width: 1040px;
-            margin: 0 0 1.35rem;
-            padding: 1.2rem 1.35rem;
-            color: var(--muted);
-            background: rgba(79, 156, 249, 0.07);
-            border: 1px solid rgba(79, 156, 249, 0.20);
-            border-left: 4px solid var(--cyan);
-            border-radius: var(--radius-sm);
-        }
-        .keynote-abstract strong {
-            display: block;
-            margin-bottom: 0.35rem;
-            color: var(--text);
-            font-size: 1.05rem;
-        }
         .keynote-card {
             display: grid;
-            grid-template-columns: 190px minmax(0, 1fr);
-            gap: 1.7rem;
-            align-items: start;
-            padding: clamp(1.25rem, 2.5vw, 1.8rem);
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 2rem;
+            align-items: center;
+            padding: clamp(1.35rem, 3vw, 2.1rem);
             background: linear-gradient(135deg, rgba(14, 26, 43, 0.96), rgba(19, 36, 58, 0.92));
         }
-        .keynote-portrait {
-            margin: 0;
-        }
-        .keynote-portrait img {
-            width: 190px;
-            height: 220px;
+
+        .keynote-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
-            object-position: center top;
-            border-radius: 16px;
-            border: 1px solid var(--border-strong);
+            border-radius: 22px;
+            border: 1px solid var(--border);
             box-shadow: var(--shadow-soft);
         }
-        .keynote-content {
-            min-width: 0;
-            padding-top: 0.15rem;
-        }
-        .keynote-label {
-            color: var(--cyan);
-            font-size: 0.74rem;
-            font-weight: 900;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            margin-bottom: 0.55rem;
-        }
+
         .keynote-name {
             display: inline-block;
             color: var(--text);
-            font-size: clamp(1.45rem, 2.5vw, 2rem);
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
             font-weight: 900;
-            line-height: 1.15;
-            letter-spacing: -0.035em;
-            margin-bottom: 0.25rem;
-        }
-        .keynote-role {
-            color: var(--muted-2);
-            font-weight: 750;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
             margin-bottom: 1rem;
         }
-        .keynote-bio-title {
-            margin: 0 0 0.45rem;
-            color: var(--text);
-            font-size: 1rem;
-            letter-spacing: 0;
-        }
-        .keynote-content p {
-            margin: 0;
-            max-width: 850px;
-            line-height: 1.72;
-        }
+
         .footer {
             padding: 52px 0;
             background: #050c16;
@@ -787,7 +742,8 @@
         @media (max-width: 1120px) {
             .hero-grid,
             .about-grid,
-            .cfp-layout {
+            .cfp-layout,
+            .keynote-card {
                 grid-template-columns: 1fr;
             }
             .dates-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -817,16 +773,6 @@
             .schedule-session { padding: 0.9rem 1rem; }
         }
 
-        @media (max-width: 700px) {
-            .keynote-card {
-                grid-template-columns: 130px minmax(0, 1fr);
-                gap: 1.15rem;
-            }
-            .keynote-portrait img {
-                width: 130px;
-                height: 155px;
-            }
-        }
         @media (max-width: 560px) {
             .container,
             .nav-inner { width: min(var(--max), calc(100% - 28px)); }
@@ -835,19 +781,6 @@
             .tpc-grid { grid-template-columns: 1fr; }
             .mini-date { grid-template-columns: 64px 1fr; }
             .section { padding: 68px 0; }
-            .keynote-card {
-                grid-template-columns: 92px minmax(0, 1fr);
-                gap: 1rem;
-                padding: 1rem;
-            }
-            .keynote-portrait img {
-                width: 92px;
-                height: 112px;
-                border-radius: 12px;
-            }
-            .keynote-name { font-size: 1.18rem; }
-            .keynote-role { font-size: 0.88rem; }
-            .keynote-bio { grid-column: 1 / -1; }
             .schedule-head { display: none; }
             .schedule-row {
                 grid-template-columns: 1fr;
@@ -907,6 +840,11 @@
                     <div class="eyebrow">3rd Workshop on AI-SPC @ HiPC 2026</div>
                     -->
                     <h1>AI for Scientific and General Purpose Computing<br />(AI-SPC)</h1>
+                    <p class="hero-subtitle"><strong>About the Workshop</strong></p>
+                    <div class="hero-actions">
+                        <a href="#cfp" class="btn btn-primary">Call for Papers</a>
+                        <a href="#dates" class="btn btn-secondary">Important Dates and Submission Link</a>
+                    </div>
                 </div>
                 <aside class="hero-panel" aria-labelledby="hero-dates-title">
                     <h2 id="hero-dates-title">Important Dates and Submission Link</h2>
@@ -1175,10 +1113,12 @@
                           <div class="schedule-row panel" role="row"><div class="schedule-time" role="cell">05:10 PM – 06:00 PM</div><div class="schedule-session" role="cell"><span>Panel Discussion</span><span class="session-label">Panel</span></div></div>
                       </div>
                   </div>
+            <!--
                   <p class="program-note">
                     The detailed workshop schedule will be updated following paper acceptance 
                     and speaker confirmation.
                 </p>
+            -->
             </div>
         </section>
 
@@ -1187,30 +1127,24 @@
                 <div class="section-head">
                     <div>
                         <div class="kicker">Advanced Program</div>
-                        <h2>Keynote Session</h2>
+                        <h2>Advanced Program</h2>
                     </div>
                 </div>
-
-                <div class="keynote-abstract">
-                    <strong>Inference for the Enterprise World</strong>
-                    As AI expands into mission-critical workflows, one size no longer fits all. Enterprise workloads demand strict latency predictability, energy efficiency, and data sovereignty that conventional architectures struggle to guarantee. This talk examines the distinct challenges of enterprise AI and shows how pairing custom dataflow accelerators with familiar open-source ecosystems such as PyTorch delivers a fit-for-purpose solution without disrupting developer workflows.
-                </div>
-
                 <article class="keynote-card glass-card">
-                    <figure class="keynote-portrait">
-                        <a href="https://www.linkedin.com/in/anto-ajay-raj-john-4692a517/" target="_blank" rel="noopener noreferrer">
-                            <img src="images/anto_image.jpg" alt="Anto Ajay Raj John" />
-                        </a>
-                    </figure>
-
-                    <div class="keynote-content">
-                        <div class="keynote-label">Keynote Speaker</div>
-                        <a href="https://www.linkedin.com/in/anto-ajay-raj-john-4692a517/" target="_blank" rel="noopener noreferrer" class="keynote-name">Anto Ajay Raj John</a>
-                        <div class="keynote-role">Senior Manager, AI on IBM Z, IBM</div>
-                        <div class="keynote-bio">
-                            <h3 class="keynote-bio-title">Brief Bio</h3>
-                            <p>Anto John is a senior manager for AI on IBM Z. He has spent more than 20 years in industry, leading engineering and product management teams, and has worked on AI projects for the past 10 years in various capacities. He was one of the core team members of the IBM Blue Gene/Q supercomputer and the performance architect for IBM Power Systems for AI with NVIDIA GPUs. He currently manages a team working towards the next-generation Spyre AI stack for IBM Z and Power. He is also a senior inventor with 16 granted patents.</p>
-                        </div>
+                    <div>
+                        "Inference for the Enterprise World": 
+                        <i> As AI expands into mission-critical workflows, one size no longer fits all. 
+                            Enterprise workloads demand strict latency predictability, energy efficiency, 
+                            and data sovereignty that conventional architectures struggle to guarantee. 
+                            This talk examines the distinct challenges of enterprise AI and shows how pairing 
+                            custom dataflow accelerators with familiar open-source ecosystems (like PyTorch) 
+                            delivers a fit-for-purpose solution without disrupting developer workflows</i>
+                    </div>
+                    <div>
+                        <a href="https://www.linkedin.com/in/anto-ajay-raj-john-4692a517/" class="image" target="_blank"><img src="images/anto_image.jpg" alt="" /></a>
+                        Keynote Speaker
+                        <a href="https://www.linkedin.com/in/anto-ajay-raj-john-4692a517/" target="_blank" class="keynote-name">Anto Ajay Raj John, Senior Manager, IBM</a>
+                        <p>Brief Bio: : Anto John is a senior manager for AI on IBM Z. He has spent more that 20 years in industry: leading engineering, product management teams. He has been working on AI projects for the past 10 years in various capacity. He was one of the core team members of the IBM BlueGene/Q supercomputer. He was the performance architect for IBM Power Systems for AI with Nvidia GPUs. He is currently managing a team, working towards the next-generation Spyre AI stack for IBM Z and Power. He is also a senior inventor with 16 granted patents.</p>
                     </div>
                 </article>
             </div>
